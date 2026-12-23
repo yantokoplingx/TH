@@ -119,7 +119,7 @@ local function draggable(obj, handle)
 end
 
 local Main=Instance.new("Frame")
-Main.Name="Main"; Main.Size=UDim2.fromOffset(300,246); Main.Position=UDim2.new(.5,-150,.24,0)
+Main.Name="Main"; Main.Size=UDim2.fromOffset(300,278); Main.Position=UDim2.new(.5,-150,.24,0)
 Main.BackgroundColor3=Color3.fromRGB(20,24,33); Main.BorderSizePixel=0; Main.ClipsDescendants=true; Main.Parent=ScreenGui
 corner(Main,12); stroke(Main)
 local MainGradient=Instance.new("UIGradient"); MainGradient.Color=ColorSequence.new(Color3.fromRGB(28,39,54),Color3.fromRGB(15,20,30)); MainGradient.Rotation=35; MainGradient.Parent=Main
@@ -205,12 +205,12 @@ UserInputService.InputEnded:Connect(function(input)
 end)
 updateRunSpeedSlider()
 -- Baris utama: All Friend List, List Player, dan Auto TP.
-local AllLinesBtn=button(Main,"ALL FRIENDS: OFF",UDim2.new(1/3,-6,0,29),UDim2.new(0,8,0,149),Color3.fromRGB(65,72,88),9)
-local ListBtn=button(Main,"LIST PLAYER  ▾",UDim2.new(1/3,-6,0,29),UDim2.new(1/3,2,0,149),Color3.fromRGB(49,78,125),9)
-local AutoTeleportBtn=button(Main,"AUTO TP  ▾",UDim2.new(1/3,-6,0,29),UDim2.new(2/3,-4,0,149),Color3.fromRGB(43,53,72),9)
-local Status=label(Main,"Siap",UDim2.new(1,-16,0,17),UDim2.fromOffset(8,184),10,Color3.fromRGB(153,166,188))
-local RunSpeedBtn=button(Main,"RUN SPEED: OFF",UDim2.new(1,-16,0,27),UDim2.fromOffset(8,117),Color3.fromRGB(64,91,151),9)
-local StopBtn=button(Main,"STOP ALL",UDim2.new(1,-16,0,29),UDim2.fromOffset(8,207),Color3.fromRGB(151,55,65),10)
+local AllLinesBtn=button(Main,"ALL FRIENDS: OFF",UDim2.new(1/3,-6,0,29),UDim2.new(0,8,0,181),Color3.fromRGB(65,72,88),9)
+local ListBtn=button(Main,"LIST PLAYER  ▾",UDim2.new(1/3,-6,0,29),UDim2.new(1/3,2,0,181),Color3.fromRGB(49,78,125),9)
+local AutoTeleportBtn=button(Main,"AUTO TP  ▾",UDim2.new(1/3,-6,0,29),UDim2.new(2/3,-4,0,181),Color3.fromRGB(43,53,72),9)
+local Status=label(Main,"Siap",UDim2.new(1,-16,0,17),UDim2.fromOffset(8,216),10,Color3.fromRGB(153,166,188))
+local RunSpeedBtn=button(Main,"RUN SPEED: OFF",UDim2.new(1,-16,0,27),UDim2.fromOffset(8,146),Color3.fromRGB(64,91,151),9)
+local StopBtn=button(Main,"STOP ALL",UDim2.new(1,-16,0,29),UDim2.fromOffset(8,242),Color3.fromRGB(151,55,65),10)
 
 -- Menu Auto TP hanya terlihat saat tombol AUTO TP dipilih.
 local AutoArea=Instance.new("Frame"); AutoArea.Name="AutoTeleportArea"; AutoArea.Position=UDim2.fromOffset(8,207); AutoArea.Size=UDim2.new(1,-16,0,0); AutoArea.BackgroundTransparency=1; AutoArea.Visible=false; AutoArea.Parent=Main
@@ -223,28 +223,28 @@ local renderPlayers
 local function updateMainLayout()
     if ActiveMenu == "Players" then
         PlayerArea.Visible=true; AutoArea.Visible=false
-        PlayerArea.Position=UDim2.fromOffset(8,207); PlayerArea.Size=UDim2.new(1,-16,0,230)
-        Main.Size=UDim2.fromOffset(300,484)
-        StopBtn.Position=UDim2.new(0,8,0,446)
+        PlayerArea.Position=UDim2.fromOffset(8,239); PlayerArea.Size=UDim2.new(1,-16,0,230)
+        Main.Size=UDim2.fromOffset(300,512)
+        StopBtn.Position=UDim2.new(0,8,0,474)
         ListBtn.Text="LIST PLAYER  ▴"; AutoTeleportBtn.Text="AUTO TP  ▾"
         renderPlayers()
     elseif ActiveMenu == "Auto" then
         PlayerArea.Visible=false; AutoArea.Visible=true
-        AutoArea.Position=UDim2.fromOffset(8,207); AutoArea.Size=UDim2.new(1,-16,0,68)
-        Main.Size=UDim2.fromOffset(300,313)
-        StopBtn.Position=UDim2.new(0,8,0,278)
+        AutoArea.Position=UDim2.fromOffset(8,239); AutoArea.Size=UDim2.new(1,-16,0,68)
+        Main.Size=UDim2.fromOffset(300,345)
+        StopBtn.Position=UDim2.new(0,8,0,310)
         ListBtn.Text="LIST PLAYER  ▾"; AutoTeleportBtn.Text="AUTO TP  ▴"
     else
         PlayerArea.Visible=false; AutoArea.Visible=false
         PlayerArea.Size=UDim2.new(1,-16,0,0); AutoArea.Size=UDim2.new(1,-16,0,0)
-        Main.Size=UDim2.fromOffset(300,246)
-        StopBtn.Position=UDim2.new(0,8,0,211)
+        Main.Size=UDim2.fromOffset(300,278)
+        StopBtn.Position=UDim2.new(0,8,0,242)
         ListBtn.Text="LIST PLAYER  ▾"; AutoTeleportBtn.Text="AUTO TP  ▾"
     end
 end
 
 -- Player list lives inside the main GUI; it expands downward instead of opening a separate window.
-PlayerArea=Instance.new("Frame"); PlayerArea.Name="PlayerArea"; PlayerArea.Position=UDim2.fromOffset(8,207); PlayerArea.Size=UDim2.new(1,-16,0,0); PlayerArea.BackgroundTransparency=1; PlayerArea.Visible=false; PlayerArea.Parent=Main
+PlayerArea=Instance.new("Frame"); PlayerArea.Name="PlayerArea"; PlayerArea.Position=UDim2.fromOffset(8,239); PlayerArea.Size=UDim2.new(1,-16,0,0); PlayerArea.BackgroundTransparency=1; PlayerArea.Visible=false; PlayerArea.Parent=Main
 local Search=Instance.new("TextBox"); Search.Name="SearchPlayers"; Search.Size=UDim2.new(1,-132,0,30); Search.Position=UDim2.fromOffset(0,0); Search.BackgroundColor3=Color3.fromRGB(35,43,59); Search.BorderSizePixel=0; Search.PlaceholderText="Cari nama / username..."; Search.PlaceholderColor3=Color3.fromRGB(155,166,185); Search.Text=""; Search.ClearTextOnFocus=false; Search.TextColor3=Color3.fromRGB(245,248,255); Search.Font=Enum.Font.Gotham; Search.TextSize=11; Search.Parent=PlayerArea; corner(Search,7)
 local RefreshBtn=button(PlayerArea,"REFRESH",UDim2.new(0,48,0,30),UDim2.new(1,-128,0,0),Color3.fromRGB(55,94,132),8)
 local InfoBtn=button(PlayerArea,"SHOW INFO: OFF",UDim2.new(0,76,0,30),UDim2.new(1,-76,0,0),Color3.fromRGB(91,76,135),8)
